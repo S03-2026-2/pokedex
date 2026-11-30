@@ -163,6 +163,7 @@ export default function App({ collectionProvider, pokemonProvider, favoritesStor
         <PokemonModal
           key={selectedPokemon.id}
           pokemon={selectedPokemon}
+          isKnown={collection.isKnown}
           isLoading={details.isLoading}
           hasDetailsError={details.hasError}
           onRetryDetails={details.retry}

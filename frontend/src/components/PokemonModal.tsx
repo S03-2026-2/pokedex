@@ -1,11 +1,12 @@
 import './PokemonModal.css';
 import React, { useState } from 'react';
-import { Volume2, Sparkles, Heart, Zap, Swords, Loader2 } from 'lucide-react';
+import { Volume2, Sparkles, Heart, Zap, Swords, Loader2, LockKeyhole } from 'lucide-react';
 import { getTypeStyle } from '../data/pokemon';
 import type { Pokemon, PokemonDetails } from '../types/pokemon';
 
 interface PokemonModalProps {
   pokemon: (Pokemon & Partial<PokemonDetails>) | null;
+  isKnown: (pokemonId: number) => boolean;
   isLoading: boolean;
   hasDetailsError: boolean;
   onRetryDetails: () => void;
@@ -23,6 +24,7 @@ interface StatRowProps {
 
 export default function PokemonModal({
   pokemon,
+  isKnown,
   isLoading,
   hasDetailsError,
   onRetryDetails,
@@ -205,16 +207,31 @@ export default function PokemonModal({
                     <span>Cadeia Evolutiva</span>
                   </div>
                   <div className="evolution-chain">
-                    {pokemon.evolutions.map((evo, i) => (
-                      <React.Fragment key={evo.id}>
-                        {i > 0 && <div className="evo-arrow">➜</div>}
-                        <div className={`evo-item ${evo.id === pokemon.id ? 'current' : ''}`}>
-                          <img src={evo.sprite} alt={evo.name} />
-                          <span className="evo-name">{evo.name}</span>
-                          <span className="evo-req">{typeof evo.level === 'number' ? `Nvl ${evo.level}` : evo.level}</span>
-                        </div>
-                      </React.Fragment>
-                    ))}
+                    {pokemon.evolutions.map((evo, i) => {
+                      const isEvolutionKnown = isKnown(evo.id);
+
+                      return (
+                        <React.Fragment key={evo.id}>
+                          {i > 0 && <div className="evo-arrow">➜</div>}
+                          <div className={`evo-item ${evo.id === pokemon.id ? 'current' : ''}`}>
+                            {isEvolutionKnown ? (
+                              <>
+                                <img src={evo.sprite} alt={evo.name} />
+                                <span className="evo-name">{evo.name}</span>
+                                <span className="evo-req">{typeof evo.level === 'number' ? `Nvl ${evo.level}` : evo.level}</span>
+                              </>
+                            ) : (
+                              <>
+                                <div className="evo-placeholder" aria-hidden="true">
+                                  <LockKeyhole size={24} />
+                                </div>
+                                <span className="evo-name">???</span>
+                              </>
+                            )}
+                          </div>
+                        </React.Fragment>
+                      );
+                    })}
                   </div>
                 </>
               )}

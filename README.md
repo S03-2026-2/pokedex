@@ -347,7 +347,7 @@ A aplicação implementa o fluxo de consulta e persistência das descobertas. Al
 - O frontend utiliza um jogador fixo para a demonstração. Não há autenticação ou autorização no backend.
 - A origem e a data da descoberta são persistidas, mas o endpoint atual de consulta retorna apenas os IDs e a quantidade conhecida. Essas informações históricas ainda não são exibidas na interface.
 - A unicidade no banco e as verificações do service e repository evitam duplicações no processamento sequencial. Operações concorrentes podem gerar conflitos de unicidade; não há garantia de processamento idempotente sob concorrência nem atomicidade de todo um evento com várias cartas.
-- O bloqueio de Pokémon desconhecidos é uma regra de apresentação, não uma restrição de acesso aos dados públicos da PokéAPI. A busca direta e a cadeia evolutiva ainda possuem exceções às restrições de descoberta.
+- O bloqueio de Pokémon desconhecidos é uma regra de apresentação, não uma restrição de acesso aos dados públicos da PokéAPI. A busca direta ainda pode consultar Pokémon fora do índice local antes de aplicar a regra de descoberta.
 - A ordenação é aplicada sobre o conjunto atualmente carregado; falhas parciais nas consultas à PokéAPI podem omitir alguns cards. Favoritos são armazenados localmente no navegador, sem separação por jogador, e possuem valores iniciais predefinidos.
 - A infraestrutura de testes do backend está configurada, mas a implementação de uma suíte de testes unitários e E2E permanece pendente.
 

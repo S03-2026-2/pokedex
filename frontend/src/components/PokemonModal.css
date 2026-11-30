@@ -304,6 +304,14 @@
   object-fit: contain;
 }
 
+.evo-placeholder {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
 .evo-name {
   font-size: 0.8rem;
   font-weight: 700;
