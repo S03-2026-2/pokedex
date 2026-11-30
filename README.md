@@ -34,14 +34,14 @@ O sistema utiliza a PokéAPI como fonte de informações públicas sobre os Pok�
 
 ### Atores e sistemas externos
 
-| Ator ou sistema | Responsabilidade |
-| --- | --- |
-| Jogador | Consulta a Pokédex, visualiza detalhes e acompanha seu progresso. |
-| Aplicação 1 — Jogadores | Responsável pela identidade dos jogadores no ecossistema. Integração prevista, não realizada. |
-| Aplicação 2 — Distribuição | Origina eventos de recebimento de cartas por distribuição. Integração simulada. |
-| Aplicação 3 — Trocas | Origina eventos de recebimento de cartas por troca. Integração simulada. |
-| Aplicação 11 — Broker | Intermediação de mensagens prevista para a integração entre aplicações. Não implementada neste projeto. |
-| PokéAPI | Fornece os dados públicos do catálogo de Pokémon. Integração implementada. |
+| Ator ou sistema            | Responsabilidade                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Jogador                    | Consulta a Pokédex, visualiza detalhes e acompanha seu progresso.                                       |
+| Aplicação 1 — Jogadores    | Responsável pela identidade dos jogadores no ecossistema. Integração prevista, não realizada.           |
+| Aplicação 2 — Distribuição | Origina eventos de recebimento de cartas por distribuição. Integração simulada.                         |
+| Aplicação 3 — Trocas       | Origina eventos de recebimento de cartas por troca. Integração simulada.                                |
+| Aplicação 11 — Broker      | Intermediação de mensagens prevista para a integração entre aplicações. Não implementada neste projeto. |
+| PokéAPI                    | Fornece os dados públicos do catálogo de Pokémon. Integração implementada.                              |
 
 ## 2. Arquitetura de software
 
@@ -49,12 +49,12 @@ O padrão arquitetural principal adotado é a **SOA (Service-Oriented Architectu
 
 A solução combina diferentes abordagens arquiteturais, cada uma aplicada a uma parte do sistema:
 
-| Abordagem | Aplicação no projeto |
-| --- | --- |
-| SOA | Serviço da Pokédex com responsabilidade própria, persistência independente e interface REST. |
-| Client-Server | Separação entre a aplicação cliente React e o servidor NestJS. |
-| SPA (Single-Page Application) | Interface web em React, com atualização dinâmica dos componentes sem recarregamento integral da página. |
-| Arquitetura em camadas | Organização interna do backend, separando apresentação, regras de negócio e persistência. |
+| Abordagem                         | Aplicação no projeto                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| SOA                               | Serviço da Pokédex com responsabilidade própria, persistência independente e interface REST.                                          |
+| Client-Server                     | Separação entre a aplicação cliente React e o servidor NestJS.                                                                        |
+| SPA (Single-Page Application)     | Interface web em React, com atualização dinâmica dos componentes sem recarregamento integral da página.                               |
+| Arquitetura em camadas            | Organização interna do backend, separando apresentação, regras de negócio e persistência.                                             |
 | MOM (Message-Oriented Middleware) | Integração proposta com o broker para recebimento de eventos de distribuição e troca. No protótipo, a recepção é simulada localmente. |
 
 A implementação do backend é monolítica e organizada em camadas. Não há microserviços internos nem um broker distribuído em execução. A classificação SOA refere-se ao serviço da Pokédex no contexto do ecossistema proposto, conforme a abordagem de serviços REST estudada na disciplina.
@@ -83,24 +83,24 @@ Na listagem geral, o frontend consulta o índice do catálogo e evita buscar ind
 
 O backend é desenvolvido com NestJS, TypeORM e PostgreSQL. As funcionalidades da Pokédex são distribuídas entre as seguintes camadas e componentes:
 
-| Componente | Responsabilidade |
-| --- | --- |
-| `CollectionController` | Receber consultas HTTP, acionar o contrato de leitura e construir a resposta da API. |
-| `CardEventConsumer` | Receber eventos de cartas e encaminhar cada descoberta ao contrato de escrita. |
-| `CollectionService` | Implementar as regras de leitura e registro de descobertas. |
-| `ICollectionReader` e `ICollectionWriter` | Separar os contratos de consulta e escrita da coleção. |
-| `ICollectionRepository` | Definir as operações de persistência necessárias ao service. |
-| `CollectionRepository` | Implementar as operações de persistência utilizando TypeORM. |
-| `Collection` e `KnownCard` | Representar os dados da coleção e das descobertas, mapeados para o banco de dados. |
-| `CollectionModule` | Configurar a injeção de dependências e os componentes da aplicação. |
+| Componente                                | Responsabilidade                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| `CollectionController`                    | Receber consultas HTTP, acionar o contrato de leitura e construir a resposta da API. |
+| `CardEventConsumer`                       | Receber eventos de cartas e encaminhar cada descoberta ao contrato de escrita.       |
+| `CollectionService`                       | Implementar as regras de leitura e registro de descobertas.                          |
+| `ICollectionReader` e `ICollectionWriter` | Separar os contratos de consulta e escrita da coleção.                               |
+| `ICollectionRepository`                   | Definir as operações de persistência necessárias ao service.                         |
+| `CollectionRepository`                    | Implementar as operações de persistência utilizando TypeORM.                         |
+| `Collection` e `KnownCard`                | Representar os dados da coleção e das descobertas, mapeados para o banco de dados.   |
+| `CollectionModule`                        | Configurar a injeção de dependências e os componentes da aplicação.                  |
 
 #### Endpoints da API
 
-| Método | Rota | Descrição | Resposta |
-| --- | --- | --- | --- |
-| `GET` | `/collections/:playerId` | Retorna os Pokémon já descobertos pelo jogador. Consumido pelo frontend. | `200` com `{ playerId, knownPokemonIds, totalKnown }`. Sem coleção, `knownPokemonIds` é uma lista vazia. |
-| `POST` | `/simulation/distribution` | Simula o recebimento de Pokémon por distribuição. | `200` com `{ status, playerId, pokemonIds, origin }`. |
-| `POST` | `/simulation/trade` | Simula o recebimento de Pokémon por troca. | `200` com `{ status, playerId, pokemonIds, origin }`. |
+| Método | Rota                       | Descrição                                                                | Resposta                                                                                                 |
+| ------ | -------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/collections/:playerId`   | Retorna os Pokémon já descobertos pelo jogador. Consumido pelo frontend. | `200` com `{ playerId, knownPokemonIds, totalKnown }`. Sem coleção, `knownPokemonIds` é uma lista vazia. |
+| `POST` | `/simulation/distribution` | Simula o recebimento de Pokémon por distribuição.                        | `200` com `{ status, playerId, pokemonIds, origin }`.                                                    |
+| `POST` | `/simulation/trade`        | Simula o recebimento de Pokémon por troca.                               | `200` com `{ status, playerId, pokemonIds, origin }`.                                                    |
 
 As rotas de `/simulation` recebem o corpo `{ "playerId": 1, "pokemonIds": [1, 4, 7] }`, validado com Zod (corpo inválido, como lista vazia, retorna `400`). Elas existem apenas para demonstração e só são registradas quando `SIMULATION_ENABLED=true`. Exemplos de requisição estão em [docs/requests.http](docs/requests.http).
 
@@ -142,11 +142,11 @@ O diagrama de classes apresenta a estrutura principal da solução, destacando o
 
 A imagem acima mostra a versão final (solução integrada). As versões anteriores e os arquivos editáveis estão na tabela:
 
-| Versão | PDF | Arquivo editável |
-| --- | --- | --- |
-| Modelo inicial | [PDF](docs/uml_pokedex_v1.pdf) | [Draw.io](docs/uml_pokedex_v1.drawio) |
-| Modelo SOLID | [PDF](docs/uml_pokedex_v2%28SOLID%29.pdf) | [Draw.io](docs/uml_pokedex_v2%28SOLID%29.drawio) |
-| Solução integrada | [PDF](docs/uml_SOLID_final.pdf) | [Draw.io](docs/uml_SOLID_final.drawio) |
+| Versão            | PDF                                       | Arquivo editável                                 |
+| ----------------- | ----------------------------------------- | ------------------------------------------------ |
+| Modelo inicial    | [PDF](docs/uml_pokedex_v1.pdf)            | [Draw.io](docs/uml_pokedex_v1.drawio)            |
+| Modelo SOLID      | [PDF](docs/uml_pokedex_v2%28SOLID%29.pdf) | [Draw.io](docs/uml_pokedex_v2%28SOLID%29.drawio) |
+| Solução integrada | [PDF](docs/uml_SOLID_final.pdf)           | [Draw.io](docs/uml_SOLID_final.drawio)           |
 
 O diagrama está em português e apresenta uma visão simplificada da estrutura do sistema, omitindo detalhes de implementação e componentes auxiliares.
 
@@ -207,6 +207,7 @@ export class CollectionController {
     private readonly collectionReader: ICollectionReader,
   ) {}
 ```
+
 Já o consumidor de eventos recebe apenas o contrato de escrita para registrar novas descobertas: Consumidor de eventos
 
 ```typescript
@@ -218,7 +219,7 @@ export class CardEventConsumer implements OnModuleInit, OnModuleDestroy {
     @Inject(CARD_EVENT_SOURCE)
     private readonly eventSource: ICardEventSource,
   ) {}
-  ```
+```
 
 ### 4.5. DIP — Dependency Inversion Principle
 
@@ -252,11 +253,11 @@ O Adapter permite que componentes com interfaces diferentes possam colaborar por
 
 A Pokédex utiliza fontes de dados com formatos e mecanismos de acesso distintos. Para evitar que componentes React e hooks dependam diretamente desses detalhes, foram criados os seguintes adapters:
 
-| Adapter | Contrato | Recurso adaptado |
-| --- | --- | --- |
-| `PokeApiAdapter` | `PokemonProvider` | API pública PokéAPI. |
-| `CollectionApiAdapter` | `CollectionProvider` | API REST do backend da Pokédex. |
-| `LocalStorageFavoritesAdapter` | `FavoritesStorage` | Armazenamento local do navegador. |
+| Adapter                        | Contrato             | Recurso adaptado                  |
+| ------------------------------ | -------------------- | --------------------------------- |
+| `PokeApiAdapter`               | `PokemonProvider`    | API pública PokéAPI.              |
+| `CollectionApiAdapter`         | `CollectionProvider` | API REST do backend da Pokédex.   |
+| `LocalStorageFavoritesAdapter` | `FavoritesStorage`   | Armazenamento local do navegador. |
 
 O `PokeApiAdapter` realiza requisições HTTP, valida respostas com Zod e utiliza funções de mapeamento para convertê-las nos modelos internos. O `CollectionApiAdapter` adapta a resposta da API da coleção ao contrato do frontend. O adapter de favoritos encapsula a leitura, validação e gravação no `localStorage`.
 
@@ -273,7 +274,7 @@ O `CachedPokemonProvider` implementa `PokemonProvider` e recebe outro objeto do 
 O ponto de composição cria o adapter e o entrega ao Decorator. O `App` recebe esse objeto pelo contrato `PokemonProvider`. [Composição no frontend](frontend/src/main.tsx)
 
 ```typescript
-const pokemonProvider = new CachedPokemonProvider(new PokeApiAdapter())
+const pokemonProvider = new CachedPokemonProvider(new PokeApiAdapter());
 ```
 
 ### 5.3. Observer — Padrão comportamental
@@ -330,14 +331,14 @@ Além dos padrões GoF, o projeto utiliza Repository Pattern para encapsular a p
 
 ## 6. Tecnologias utilizadas
 
-| Área | Tecnologias |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, CSS e Lucide React |
-| Backend | NestJS, TypeScript |
-| Persistência | PostgreSQL 17, TypeORM e migrations |
-| Validação | Zod e pipes do NestJS |
-| Infraestrutura de desenvolvimento | Docker Compose e npm |
-| Integração externa | PokéAPI (`https://pokeapi.co/`) |
+| Área                              | Tecnologias                                 |
+| --------------------------------- | ------------------------------------------- |
+| Frontend                          | React, TypeScript, Vite, CSS e Lucide React |
+| Backend                           | NestJS, TypeScript                          |
+| Persistência                      | PostgreSQL 17, TypeORM e migrations         |
+| Validação                         | Zod e pipes do NestJS                       |
+| Infraestrutura de desenvolvimento | Docker Compose e npm                        |
+| Integração externa                | PokéAPI (`https://pokeapi.co/`)             |
 
 ## 7. Escopo e limitações
 
@@ -346,9 +347,7 @@ A aplicação implementa o fluxo de consulta e persistência das descobertas. Al
 - Não houve integração real com as aplicações de Jogadores, Distribuição, Trocas e Broker. O recebimento de cartas é simulado localmente.
 - O frontend utiliza um jogador fixo para a demonstração. Não há autenticação ou autorização no backend.
 - A origem e a data da descoberta são persistidas, mas o endpoint atual de consulta retorna apenas os IDs e a quantidade conhecida. Essas informações históricas ainda não são exibidas na interface.
-- A unicidade no banco e as verificações do service e repository evitam duplicações no processamento sequencial. Operações concorrentes podem gerar conflitos de unicidade; não há garantia de processamento idempotente sob concorrência nem atomicidade de todo um evento com várias cartas.
 - O bloqueio de Pokémon desconhecidos é uma regra de apresentação, não uma restrição de acesso aos dados públicos da PokéAPI. A busca direta ainda pode consultar Pokémon fora do índice local antes de aplicar a regra de descoberta.
 - A ordenação é aplicada sobre o conjunto atualmente carregado; falhas parciais nas consultas à PokéAPI podem omitir alguns cards. Favoritos são armazenados localmente no navegador, sem separação por jogador, e possuem valores iniciais predefinidos.
-- A infraestrutura de testes do backend está configurada, mas a implementação de uma suíte de testes unitários e E2E permanece pendente.
 
 Essas limitações refletem o escopo acadêmico do projeto. A solução prioriza a demonstração dos conceitos de arquitetura de software, SOLID, padrões de projeto e separação de responsabilidades.

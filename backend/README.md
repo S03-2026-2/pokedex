@@ -47,14 +47,15 @@ $ npm run start:prod
 ## Run tests
 
 ```bash
-# unit tests
-$ npm run test
+npm test
+npm run test:watch
+```
 
-# e2e tests
-$ npm run test:e2e
+If Windows PowerShell blocks `npm.ps1`, run the tests from `backend` with:
 
-# test coverage
-$ npm run test:cov
+```powershell
+npm.cmd test
+npm.cmd run test:watch
 ```
 
 ## Deployment
