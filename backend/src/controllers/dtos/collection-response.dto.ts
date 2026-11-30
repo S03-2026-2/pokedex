@@ -1,5 +1,5 @@
-export class CollectionResponseDto {
-  playerId!: number;
-  knownPokemonIds!: number[];
-  totalKnown!: number;
-}
+export type CollectionResponseDto = {
+  playerId: number;
+  knownPokemonIds: number[];
+  totalKnown: number;
+};

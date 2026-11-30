@@ -1,59 +1,45 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   HttpCode,
   HttpStatus,
-  type PipeTransform,
   Post,
   UsePipes,
 } from '@nestjs/common';
 import { DiscoveryOrigin } from '../../entities/enums/discovery-origin';
+import { ZodValidationPipe } from '../../shared/pipes/zod-validation.pipe';
 import { FakeCardEventSource } from '../sources/fake-card-event.source';
 import {
-  type SimulateCardsDto,
-  simulateCardsSchema,
-} from './dtos/simulate-cards.dto';
-
-interface SimulationResponse {
-  status: 'success';
-  playerId: number;
-  pokemonIds: number[];
-  origin: DiscoveryOrigin;
-}
-
-class ZodValidationPipe implements PipeTransform<unknown, SimulateCardsDto> {
-  transform(value: unknown): SimulateCardsDto {
-    const result = simulateCardsSchema.safeParse(value);
-    if (!result.success) {
-      throw new BadRequestException(result.error.issues);
-    }
-
-    return result.data;
-  }
-}
+  type SimulateCardsRequestDto,
+  simulateCardsRequestSchema,
+} from './dtos/simulate-cards-request.dto';
+import type { SimulationResponseDto } from './dtos/simulation-response.dto';
 
 @Controller('simulation')
-@UsePipes(new ZodValidationPipe())
+@UsePipes(new ZodValidationPipe(simulateCardsRequestSchema))
 export class SimulationController {
   constructor(private readonly eventSource: FakeCardEventSource) {}
 
   @Post('distribution')
   @HttpCode(HttpStatus.OK)
-  simulateDistribution(@Body() body: SimulateCardsDto): Promise<SimulationResponse> {
+  simulateDistribution(
+    @Body() body: SimulateCardsRequestDto,
+  ): Promise<SimulationResponseDto> {
     return this.emitCards(body, DiscoveryOrigin.DISTRIBUTION);
   }
 
   @Post('trade')
   @HttpCode(HttpStatus.OK)
-  simulateTrade(@Body() body: SimulateCardsDto): Promise<SimulationResponse> {
+  simulateTrade(
+    @Body() body: SimulateCardsRequestDto,
+  ): Promise<SimulationResponseDto> {
     return this.emitCards(body, DiscoveryOrigin.TRADE);
   }
 
   private async emitCards(
-    { playerId, pokemonIds }: SimulateCardsDto,
+    { playerId, pokemonIds }: SimulateCardsRequestDto,
     origin: DiscoveryOrigin,
-  ): Promise<SimulationResponse> {
+  ): Promise<SimulationResponseDto> {
     await this.eventSource.emit({
       playerId,
       pokemonIds,
