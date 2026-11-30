@@ -24,12 +24,7 @@ export class CollectionRepository implements ICollectionRepository {
     });
   }
 
-  async getOrCreate(playerId: number): Promise<Collection> {
-    const collection = await this.findByPlayerId(playerId);
-    if (collection) {
-      return collection;
-    }
-
+  create(playerId: number): Promise<Collection> {
     return this.collections.save(
       this.collections.create({ playerId, knownCards: [] }),
     );

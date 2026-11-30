@@ -12,8 +12,8 @@ export interface KnownCardDiscovery {
 export interface ICollectionRepository {
   findByPlayerId(playerId: number): Promise<Collection | null>;
 
-  getOrCreate(playerId: number): Promise<Collection>;
-  
+  create(playerId: number): Promise<Collection>;
+
   registerKnownCards(
     collectionId: string,
     discoveries: readonly KnownCardDiscovery[],

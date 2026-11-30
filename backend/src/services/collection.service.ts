@@ -29,7 +29,9 @@ export class CollectionService implements ICollectionReader, ICollectionWriter {
     origin: DiscoveryOrigin,
     discoveredAt: Date,
   ): Promise<boolean> {
-    const collection = await this.repository.getOrCreate(playerId);
+    const collection =
+      (await this.repository.findByPlayerId(playerId)) ??
+      (await this.repository.create(playerId));
     if (collection.knownCards.some((card) => card.pokemonId === pokemonId)) {
       return false;
     }
